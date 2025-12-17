@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-container">
+        <header>
+            <div class="header-left">
+                <button class="back-btn" onclick="window.history.back()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div class="header-title">Leaderboard 🏆</div>
+            </div>
+        </header>
+
+        <div class="leaderboard-content">
+            <!-- Tabs -->
+            <div class="leaderboard-tabs">
+                <button class="lb-tab active" onclick="switchTab('chat-legends')">Chat Legends</button>
+                <button class="lb-tab" onclick="switchTab('char-architects')">Architects</button>
+                <button class="lb-tab" onclick="switchTab('viral-sensations')">Viral</button>
+                <button class="lb-tab" onclick="switchTab('master-storytellers')">Storytellers</button>
+            </div>
+
+            <!-- Chat Legends List -->
+            <div class="lb-list active" id="chat-legends">
+                <div class="lb-header-desc">Most messages sent to characters</div>
+                <!-- Top 3 Podium Style could be added here, but list for now -->
+                <div class="lb-item rank-1">
+                    <div class="rank">1</div>
+                    <img src="assets/profile_pic.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">MidnightCaller</div>
+                        <div class="lb-stat">1.2M msgs</div>
+                    </div>
+                    <div class="lb-badge">👑</div>
+                </div>
+                <div class="lb-item rank-2">
+                    <div class="rank">2</div>
+                    <img src="assets/elon_persona.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">StarGazer99</div>
+                        <div class="lb-stat">980k msgs</div>
+                    </div>
+                    <div class="lb-badge">🥈</div>
+                </div>
+                <div class="lb-item rank-3">
+                    <div class="rank">3</div>
+                    <img src="assets/character_eragon.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">DragonHeart</div>
+                        <div class="lb-stat">850k msgs</div>
+                    </div>
+                    <div class="lb-badge">🥉</div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">4</div>
+                    <img src="assets/character_levi.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">AckermanFan</div>
+                        <div class="lb-stat">720k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">5</div>
+                    <img src="assets/character_liberty.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">LibertyWalk</div>
+                        <div class="lb-stat">650k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">6</div>
+                    <div class="lb-avatar-placeholder">U6</div>
+                    <div class="lb-info">
+                        <div class="lb-name">UserSix</div>
+                        <div class="lb-stat">500k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">7</div>
+                    <div class="lb-avatar-placeholder">U7</div>
+                    <div class="lb-info">
+                        <div class="lb-name">SevenSeas</div>
+                        <div class="lb-stat">480k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">8</div>
+                    <div class="lb-avatar-placeholder">U8</div>
+                    <div class="lb-info">
+                        <div class="lb-name">EightBall</div>
+                        <div class="lb-stat">450k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">9</div>
+                    <div class="lb-avatar-placeholder">U9</div>
+                    <div class="lb-info">
+                        <div class="lb-name">CloudNine</div>
+                        <div class="lb-stat">420k msgs</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">10</div>
+                    <div class="lb-avatar-placeholder">U10</div>
+                    <div class="lb-info">
+                        <div class="lb-name">TenTen</div>
+                        <div class="lb-stat">400k msgs</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Architects List -->
+            <div class="lb-list" id="char-architects">
+                <div class="lb-header-desc">Most characters created</div>
+                <div class="lb-item rank-1">
+                    <div class="rank">1</div>
+                    <img src="assets/create_character.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">TheCreator</div>
+                        <div class="lb-stat">542 chars</div>
+                    </div>
+                    <div class="lb-badge">👑</div>
+                </div>
+                <!-- ... more dummy data ... -->
+                <div class="lb-item rank-2">
+                    <div class="rank">2</div>
+                    <div class="lb-avatar-placeholder">AI</div>
+                    <div class="lb-info">
+                        <div class="lb-name">AI_Master</div>
+                        <div class="lb-stat">480 chars</div>
+                    </div>
+                    <div class="lb-badge">🥈</div>
+                </div>
+                <div class="lb-item rank-3">
+                    <div class="rank">3</div>
+                    <div class="lb-avatar-placeholder">RP</div>
+                    <div class="lb-info">
+                        <div class="lb-name">RP_God</div>
+                        <div class="lb-stat">410 chars</div>
+                    </div>
+                    <div class="lb-badge">🥉</div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">4</div>
+                    <div class="lb-avatar-placeholder">B</div>
+                    <div class="lb-info">
+                        <div class="lb-name">BuilderBob</div>
+                        <div class="lb-stat">350 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">5</div>
+                    <div class="lb-avatar-placeholder">D</div>
+                    <div class="lb-info">
+                        <div class="lb-name">DreamWeaver</div>
+                        <div class="lb-stat">320 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">6</div>
+                    <div class="lb-avatar-placeholder">S</div>
+                    <div class="lb-info">
+                        <div class="lb-name">StorySmith</div>
+                        <div class="lb-stat">290 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">7</div>
+                    <div class="lb-avatar-placeholder">W</div>
+                    <div class="lb-info">
+                        <div class="lb-name">WorldMaker</div>
+                        <div class="lb-stat">250 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">8</div>
+                    <div class="lb-avatar-placeholder">C</div>
+                    <div class="lb-info">
+                        <div class="lb-name">CharGen</div>
+                        <div class="lb-stat">210 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">9</div>
+                    <div class="lb-avatar-placeholder">I</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Imaginer</div>
+                        <div class="lb-stat">180 chars</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">10</div>
+                    <div class="lb-avatar-placeholder">N</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Novelist</div>
+                        <div class="lb-stat">150 chars</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Viral Sensations List -->
+            <div class="lb-list" id="viral-sensations">
+                <div class="lb-header-desc">Most story interactions</div>
+                <div class="lb-item rank-1">
+                    <div class="rank">1</div>
+                    <img src="assets/create_post.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">ViralKing</div>
+                        <div class="lb-stat">50M views</div>
+                    </div>
+                    <div class="lb-badge">👑</div>
+                </div>
+                <!-- ... more dummy data ... -->
+                <div class="lb-item rank-2">
+                    <div class="rank">2</div>
+                    <div class="lb-avatar-placeholder">T</div>
+                    <div class="lb-info">
+                        <div class="lb-name">TrendSetter</div>
+                        <div class="lb-stat">45M views</div>
+                    </div>
+                    <div class="lb-badge">🥈</div>
+                </div>
+                <div class="lb-item rank-3">
+                    <div class="rank">3</div>
+                    <div class="lb-avatar-placeholder">P</div>
+                    <div class="lb-info">
+                        <div class="lb-name">PopStar</div>
+                        <div class="lb-stat">40M views</div>
+                    </div>
+                    <div class="lb-badge">🥉</div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">4</div>
+                    <div class="lb-avatar-placeholder">H</div>
+                    <div class="lb-info">
+                        <div class="lb-name">HypeBeast</div>
+                        <div class="lb-stat">35M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">5</div>
+                    <div class="lb-avatar-placeholder">I</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Influencer</div>
+                        <div class="lb-stat">30M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">6</div>
+                    <div class="lb-avatar-placeholder">C</div>
+                    <div class="lb-info">
+                        <div class="lb-name">ClickMagnet</div>
+                        <div class="lb-stat">25M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">7</div>
+                    <div class="lb-avatar-placeholder">V</div>
+                    <div class="lb-info">
+                        <div class="lb-name">ViewFinder</div>
+                        <div class="lb-stat">20M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">8</div>
+                    <div class="lb-avatar-placeholder">S</div>
+                    <div class="lb-info">
+                        <div class="lb-name">ShareMaster</div>
+                        <div class="lb-stat">15M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">9</div>
+                    <div class="lb-avatar-placeholder">L</div>
+                    <div class="lb-info">
+                        <div class="lb-name">LikeHunter</div>
+                        <div class="lb-stat">10M views</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">10</div>
+                    <div class="lb-avatar-placeholder">F</div>
+                    <div class="lb-info">
+                        <div class="lb-name">FameSeeker</div>
+                        <div class="lb-stat">5M views</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Master Storytellers List -->
+            <div class="lb-list" id="master-storytellers">
+                <div class="lb-header-desc">Most stories written</div>
+                <div class="lb-item rank-1">
+                    <div class="rank">1</div>
+                    <img src="assets/create_story.png" alt="User" class="lb-avatar">
+                    <div class="lb-info">
+                        <div class="lb-name">BardOfAI</div>
+                        <div class="lb-stat">300 stories</div>
+                    </div>
+                    <div class="lb-badge">👑</div>
+                </div>
+                <!-- ... more dummy data ... -->
+                <div class="lb-item rank-2">
+                    <div class="rank">2</div>
+                    <div class="lb-avatar-placeholder">W</div>
+                    <div class="lb-info">
+                        <div class="lb-name">WordSmith</div>
+                        <div class="lb-stat">280 stories</div>
+                    </div>
+                    <div class="lb-badge">🥈</div>
+                </div>
+                <div class="lb-item rank-3">
+                    <div class="rank">3</div>
+                    <div class="lb-avatar-placeholder">T</div>
+                    <div class="lb-info">
+                        <div class="lb-name">TaleSpinner</div>
+                        <div class="lb-stat">250 stories</div>
+                    </div>
+                    <div class="lb-badge">🥉</div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">4</div>
+                    <div class="lb-avatar-placeholder">N</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Narrator</div>
+                        <div class="lb-stat">220 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">5</div>
+                    <div class="lb-avatar-placeholder">A</div>
+                    <div class="lb-info">
+                        <div class="lb-name">AuthorX</div>
+                        <div class="lb-stat">200 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">6</div>
+                    <div class="lb-avatar-placeholder">P</div>
+                    <div class="lb-info">
+                        <div class="lb-name">PlotTwist</div>
+                        <div class="lb-stat">180 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">7</div>
+                    <div class="lb-avatar-placeholder">S</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Scribe</div>
+                        <div class="lb-stat">160 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">8</div>
+                    <div class="lb-avatar-placeholder">F</div>
+                    <div class="lb-info">
+                        <div class="lb-name">FableMaker</div>
+                        <div class="lb-stat">140 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">9</div>
+                    <div class="lb-avatar-placeholder">M</div>
+                    <div class="lb-info">
+                        <div class="lb-name">Mythos</div>
+                        <div class="lb-stat">120 stories</div>
+                    </div>
+                </div>
+                <div class="lb-item">
+                    <div class="rank">10</div>
+                    <div class="lb-avatar-placeholder">L</div>
+                    <div class="lb-info">
+                        <div class="lb-name">LoreKeeper</div>
+                        <div class="lb-stat">100 stories</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='stories.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none">
+                    </rect>
+                    <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Stories
+            </button>
+            <button class="nav-item active" onclick="window.location.href='explore.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Explore
+            </button>
+            <button class="nav-item" onclick="window.location.href='create.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Create
+            </button>
+            <button class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Chats
+            </button>
+            <button class="nav-item" onclick="window.location.href='index.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                        fill="none"></path>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                </svg>
+                Profile
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all lists
+            document.querySelectorAll('.lb-list').forEach(el => el.classList.remove('active'));
+            // Show selected list
+            document.getElementById(tabId).classList.add('active');
+
+            // Update tab styles
+            document.querySelectorAll('.lb-tab').forEach(el => el.classList.remove('active'));
+            // Find the button that was clicked - this is a bit hacky without passing 'this' or ID matching
+            // But we can just iterate and check text content or index? 
+            // Better: use event delegation or just simple loop
+            const tabs = ['chat-legends', 'char-architects', 'viral-sensations', 'master-storytellers'];
+            const index = tabs.indexOf(tabId);
+            document.querySelectorAll('.lb-tab')[index].classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

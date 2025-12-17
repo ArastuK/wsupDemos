@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wsup.ai Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-container">
+        <header>
+            <div class="logo">
+                <span
+                    style="background: linear-gradient(45deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.5rem;">👾</span>
+                wsup.ai
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+                <div class="profile-pic-small" style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden;">
+                    <img src="assets/profile_pic.png" alt="User" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="points-badge">
+                    <span class="points-icon">✦</span> 186
+                </div>
+            </div>
+        </header>
+
+        <section class="profile-section">
+            <img src="assets/profile_pic.png" alt="Profile" class="profile-pic">
+            <div class="profile-info">
+                <h1 class="username">Alice</h1>
+                <p class="status">Creating worlds, one story at a time. ✨</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">1.2k</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">450</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="follow-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        Follow
+                    </button>
+                    <button class="share-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <div class="section-header">
+            FEATURED CHARACTER
+        </div>
+
+        <div class="featured-section" style="padding: 0 20px; margin-bottom: 24px;">
+            <div class="char-card" style="width: 100%; height: 250px;">
+                <img src="assets/character_eragon.png" alt="Eragon" class="char-img"
+                    style="height: 100%; object-fit: cover;">
+                <div class="char-overlay">
+                    <div class="char-name" style="font-size: 1.5rem;">Eragon</div>
+                    <div class="char-stats">
+                        <span>The Dragon Rider</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            FEATURED STORY
+        </div>
+
+        <div class="featured-section" style="padding: 0 20px; margin-bottom: 24px;">
+            <div class="story-post" style="margin-bottom: 0;">
+                <div class="post-image-container">
+                    <img src="assets/character_levi.png" alt="Story Image" class="post-image">
+                </div>
+                <div class="post-content">
+                    <p class="post-text">Rainy nights & melancholic melodies. Lost in thought, wishing things were
+                        different...</p>
+                    <div class="post-date">29 November 2025</div>
+                </div>
+                <div class="post-actions" style="padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <button class="enter-story-btn" style="width: 100%; justify-content: center;">
+                        Read Story
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            ALICE'S CHARACTERS
+            <span class="create-link" style="display: none;">+ Create Character</span>
+        </div>
+
+        <div class="scroll-container">
+            <a href="character.html" style="text-decoration: none; color: inherit;">
+                <div class="char-card">
+                    <img src="assets/character_eragon.png" alt="Eragon" class="char-img">
+                    <div class="char-overlay">
+                        <div class="char-name">Eragon</div>
+                        <div class="char-stats">
+                            <span>217 Chats</span>
+                            <span>#127583 Rank</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <!-- Placeholders for other characters until generated -->
+            <div class="char-card">
+                <img src="assets/character_levi.png"
+                    onerror="this.src='https://via.placeholder.com/150/16213e/ffffff?text=Levi'" alt="Levi"
+                    class="char-img">
+                <div class="char-overlay">
+                    <div class="char-name">Levi Ackermann</div>
+                    <div class="char-stats">
+                        <span>580 Chats</span>
+                        <span>#3574 Rank</span>
+                    </div>
+                </div>
+            </div>
+            <div class="char-card">
+                <img src="assets/character_liberty.png"
+                    onerror="this.src='https://via.placeholder.com/150/16213e/ffffff?text=Liberty'" alt="Liberty"
+                    class="char-img">
+                <div class="char-overlay">
+                    <div class="char-name">Liberty</div>
+                    <div class="char-stats">
+                        <span>16 Chats</span>
+                        <span>#49859 Rank</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='stories.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none">
+                    </rect>
+                    <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Stories
+            </button>
+            <button class="nav-item" onclick="window.location.href='explore.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Explore
+            </button>
+            <button class="nav-item" onclick="window.location.href='create.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Create
+            </button>
+            <button class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Chats
+            </button>
+            <button class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                        fill="none"></path>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                </svg>
+                Profile
+            </button>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

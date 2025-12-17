@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eragon - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="mobile-container">
+        <header class="dashboard-header">
+            <button class="back-btn" onclick="window.location.href='character.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <div class="header-title">
+                <img src="assets/character_eragon.png" alt="Eragon" class="header-thumb">
+                <span>Eragon Dashboard</span>
+            </div>
+            <button class="view-profile-btn" onclick="alert('Viewing Public Profile...')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="tutorial-banner" id="tutorialBanner">
+                <div class="tutorial-icon">💡</div>
+                <div class="tutorial-text">
+                    <strong>Creator Tips:</strong> Track your character's growth here! Monitor chats, rank, and
+                    engagement to optimize your storytelling.
+                </div>
+                <button class="tutorial-close" id="closeBanner">✕</button>
+            </div>
+
+            <div class="section-header">PERFORMANCE SCORECARDS</div>
+
+            <div class="scorecard-grid">
+                <div class="scorecard">
+                    <div class="score-label">Total Chats</div>
+                    <div class="score-value">217</div>
+                    <div class="score-trend positive">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <path d="M18 15l-6-6-6 6" />
+                        </svg>
+                        12%
+                    </div>
+                </div>
+                <div class="scorecard">
+                    <div class="score-label">Rank</div>
+                    <div class="score-value">#127k</div>
+                    <div class="score-trend positive">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <path d="M18 15l-6-6-6 6" />
+                        </svg>
+                        450
+                    </div>
+                </div>
+                <div class="scorecard">
+                    <div class="score-label">Likes</div>
+                    <div class="score-value">1.2k</div>
+                    <div class="score-trend positive">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <path d="M18 15l-6-6-6 6" />
+                        </svg>
+                        8%
+                    </div>
+                </div>
+                <div class="scorecard">
+                    <div class="score-label">Comments</div>
+                    <div class="score-value">342</div>
+                    <div class="score-trend negative">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                        2%
+                    </div>
+                </div>
+                <div class="scorecard full-width">
+                    <div class="score-label">Avg. Chat Messages</div>
+                    <div class="score-value">45</div>
+                    <div class="score-sub">High engagement rate</div>
+                </div>
+            </div>
+
+            <div class="section-header">TRENDLINES</div>
+
+            <div class="chart-card">
+                <div class="chart-title">Daily Chats</div>
+                <div class="chart-container">
+                    <canvas id="chatsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Rank History</div>
+                <div class="chart-container">
+                    <canvas id="rankChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Story Interactions</div>
+                <div class="chart-container">
+                    <canvas id="interactionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

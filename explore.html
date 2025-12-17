@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wsup.ai Explore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-container">
+        <header>
+            <div class="logo">
+                <span
+                    style="background: linear-gradient(45deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.5rem;">👾</span>
+                wsup.ai
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+                <div class="profile-pic-small" style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden;">
+                    <img src="assets/profile_pic.png" alt="User" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="points-badge">
+                    <span class="points-icon">✦</span> 206
+                </div>
+            </div>
+        </header>
+
+        <div class="stories-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search" class="search-input">
+                </div>
+                <div class="nsfw-toggle-container">
+                    <span class="nsfw-label">NSFW</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Explore Section -->
+            <div class="explore-header">
+                <div class="header-title-group">
+                    <span class="explore-title">EXPLORE</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="18" x2="12" y2="18"></line>
+                    </svg>
+                </div>
+
+                <button class="leaderboard-btn compact" onclick="window.location.href='leaderboard.html'">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                    Leaderboard
+                </button>
+            </div>
+
+            <div class="category-chips">
+                <button class="chip active">Recommended</button>
+                <button class="chip">Boyfriend</button>
+                <button class="chip">Girlfriend</button>
+                <button class="chip">Italian</button>
+                <button class="chip">Anime</button>
+            </div>
+
+            <p class="explore-desc">
+                Chat with AI online and turn conversations into stories. Pick an AI character and start a free AI chat
+                in seconds—romance, anime,... <span class="read-more-link">Read More</span>
+            </p>
+
+            <!-- Stories Grid -->
+            <div class="stories-grid">
+                <!-- Card 1 -->
+                <div class="story-card">
+                    <img src="assets/character_levi.png" alt="Aizawa" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Aizawa</h3>
+                            <p class="story-tagline">Aizawa is ur teacher or whatever Im to lazy to try ...</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Unfiltered</span>
+                                <span class="tag-badge">Dominant</span>
+                                <span class="tag-badge">Anime</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#41191 Rank</span>
+                                <span>28 Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="story-card">
+                    <img src="assets/character_liberty.png" alt="Sophia" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Sophia</h3>
+                            <p class="story-tagline">Sophia, your roommate of 2 years!</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Unfiltered</span>
+                                <span class="tag-badge">Girlfriend</span>
+                                <span class="tag-badge">Slice of Life</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#3318 Rank</span>
+                                <span>643 Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="story-card">
+                    <img src="assets/character_eragon.png" alt="Eragon" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Eragon</h3>
+                            <p class="story-tagline">Dragon Rider and hero of Alagaësia.</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Fantasy</span>
+                                <span class="tag-badge">Action</span>
+                                <span class="tag-badge">Hero</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#1275 Rank</span>
+                                <span>217 Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="story-card">
+                    <img src="assets/card_1.jpg" alt="Mystery" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">The Unknown</h3>
+                            <p class="story-tagline">Dare to enter the void?</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Horror</span>
+                                <span class="tag-badge">Yandere</span>
+                                <span class="tag-badge">AnyPOV</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#666 Rank</span>
+                                <span>999 Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="story-card">
+                    <img src="assets/card_2.jpg" alt="Cyberpunk" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Neon V</h3>
+                            <p class="story-tagline">A mercenary in Night City looking for a partner.</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Sci-Fi</span>
+                                <span class="tag-badge">Action</span>
+                                <span class="tag-badge">OC</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#892 Rank</span>
+                                <span>1.2k Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="story-card">
+                    <img src="assets/card_3.jpg" alt="Vampire" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Alucard</h3>
+                            <p class="story-tagline">The ancient vampire lord who finds you interesting.</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Fantasy</span>
+                                <span class="tag-badge">Dominant</span>
+                                <span class="tag-badge">Vampire</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#104 Rank</span>
+                                <span>5.6k Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="story-card">
+                    <img src="assets/create_character.png" alt="Maid" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Rem</h3>
+                            <p class="story-tagline">Your devoted maid who will do anything for you.</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Anime</span>
+                                <span class="tag-badge">Submissive</span>
+                                <span class="tag-badge">Maid</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#55 Rank</span>
+                                <span>8.9k Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="story-card">
+                    <img src="assets/create_story.png" alt="Villainess" class="story-bg">
+                    <div class="story-overlay">
+                        <div class="story-info">
+                            <h3 class="story-name">Elara</h3>
+                            <p class="story-tagline">The villainess who is secretly obsessed with you.</p>
+                            <div class="story-tags">
+                                <span class="tag-badge">Yandere</span>
+                                <span class="tag-badge">Villain</span>
+                                <span class="tag-badge">Romance</span>
+                            </div>
+                            <div class="story-stats">
+                                <span>#23 Rank</span>
+                                <span>12k Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='stories.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none">
+                    </rect>
+                    <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Stories
+            </button>
+            <button class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Explore
+            </button>
+            <button class="nav-item" onclick="window.location.href='create.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Create
+            </button>
+            <button class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Chats
+            </button>
+            <button class="nav-item" onclick="window.location.href='index.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                        fill="none"></path>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                </svg>
+                Profile
+            </button>
+        </nav>
+    </div>
+</body>
+
+</html>

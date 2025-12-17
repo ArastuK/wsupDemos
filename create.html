@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Content</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-container create-page">
+        <header class="create-header">
+            <h1>Create</h1>
+        </header>
+
+        <div class="options-grid">
+            <a href="create_character.html" style="text-decoration: none; display: block;">
+                <div class="option-card">
+                    <img src="assets/create_character.png" alt="Create a character" class="option-bg">
+                </div>
+            </a>
+            <div class="option-card">
+                <img src="assets/create_story.png" alt="Create a story" class="option-bg">
+            </div>
+            <div class="option-card">
+                <img src="assets/create_group_chat.png" alt="Start a group chat" class="option-bg">
+            </div>
+            <div class="option-card half">
+                <img src="assets/create_ai_art.png" alt="Create AI art" class="option-bg">
+            </div>
+            <div class="option-card half">
+                <img src="assets/create_post.png" alt="Create a post" class="option-bg">
+            </div>
+            <div class="option-card half">
+                <img src="assets/create_lorebook.png" alt="Create a lorebook" class="option-bg">
+            </div>
+            <div class="option-card half">
+                <img src="assets/create_comic.png" alt="Create a comic" class="option-bg">
+            </div>
+            <div class="option-card">
+                <img src="assets/create_scenario.png" alt="Create a scenario" class="option-bg">
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='stories.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none">
+                    </rect>
+                    <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Stories
+            </button>
+            <button class="nav-item" onclick="window.location.href='explore.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Explore
+            </button>
+            <button class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+                Create
+            </button>
+            <button class="nav-item" onclick="window.location.href='#'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor"
+                        stroke-width="2" fill="none"></path>
+                </svg>
+                Chats
+            </button>
+            <button class="nav-item" onclick="window.location.href='index.html'">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                        fill="none"></path>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                </svg>
+                Profile
+            </button>
+        </nav>
+    </div>
+</body>
+
+</html>

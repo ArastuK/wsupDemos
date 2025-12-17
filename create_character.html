@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Character</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-container create-character-page">
+        <header class="create-char-header">
+            <button class="back-btn" onclick="window.history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <div class="header-title">Create Character</div>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 25%;"></div>
+        </div>
+
+        <div class="help-banner">
+            <span class="help-icon">💡</span>
+            <span>Need help? Check out this <a href="#" class="help-link">Character Creation Guide</a></span>
+        </div>
+
+        <div class="create-form">
+            <!-- Import Section -->
+            <div class="form-group">
+                <button class="import-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Import Character Card
+                </button>
+                <p class="field-note">Upload a character card to autofill details.</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">NAME*</label>
+                <input type="text" class="form-input" placeholder="Give your character a name">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">GENDER*</label>
+                <div class="button-group">
+                    <button class="select-btn active">Male</button>
+                    <button class="select-btn">Female</button>
+                    <button class="select-btn">Non Binary</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">VISIBILITY*</label>
+                <div class="button-group two-col">
+                    <button class="select-btn active">Public</button>
+                    <button class="select-btn">Private</button>
+                </div>
+                <p class="field-note">Character once set to public, you can't switch it to private later.</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">CHAT FILTER*</label>
+                <div class="button-group two-col">
+                    <button class="select-btn active">Filtered</button>
+                    <button class="select-btn">Unfiltered</button>
+                </div>
+                <div class="filter-notes">
+                    <span class="field-note">Safe for all audiences</span>
+                    <span class="field-note">Mature themes allowed</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">CHARACTER AGE (18+)*</label>
+                <input type="number" class="form-input" placeholder="Enter Character Age">
+                <p class="field-note">Minor characters (under 18 years old) are not allowed.</p>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label class="form-label">DESCRIPTION*</label>
+                    <a href="#" class="ai-gen-link">Generate with AI</a>
+                </div>
+                <textarea class="form-textarea"
+                    placeholder="Describe your characters traits and story. Example: Mysterious, calm, smug, playful, badass. Uninterested. Does not trust people easily, always skeptical. A bit silly, proud, feminine, cute, cheeky,"></textarea>
+                <div class="char-count">0 / 1500</div>
+            </div>
+
+            <div class="warning-text">
+                Warning: Explicit content may lead to character removal and/or account restrictions.
+            </div>
+
+            <button class="next-btn">Next</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
