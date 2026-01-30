@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .creator-dashboard-header {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            padding: 24px 20px;
+            color: white;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .creator-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .creator-badge {
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dashboard-section-title {
+            padding: 0 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .best-performers-card {
+            background: linear-gradient(145deg, #1f1f30, #2a2a40);
+            margin: 0 20px 24px 20px;
+            border-radius: 16px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .best-performers-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #e94560);
+        }
+
+        .performer-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .performer-col:first-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .performer-label {
+            font-size: 0.75rem;
+            color: #ffd700;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .performer-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 8px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .performer-story-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 8px;
+            border: 2px solid #e94560;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.2);
+        }
+
+        .performer-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .performer-stat {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .performer-stat strong {
+            color: white;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 0 20px 24px 20px;
+        }
+
+        .stat-card-mini {
+            background: #1f1f30;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-mini-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .stat-mini-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .stat-mini-trend {
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .trend-up {
+            color: #00b894;
+        }
+
+        .trend-down {
+            color: #ff7675;
+        }
+
+        .performance-list {
+            margin: 0 20px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .perf-item {
+            background: #1f1f30;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .perf-item.top-rank {
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: linear-gradient(145deg, #1f1f30, #252535);
+        }
+
+        .perf-rank {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            width: 20px;
+        }
+
+        .top-rank .perf-rank {
+            color: #ffd700;
+        }
+
+        .perf-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            /* Square for stories, circle for chars via util class */
+            object-fit: cover;
+        }
+
+        .img-circle {
+            border-radius: 50%;
+        }
+
+        .perf-info {
+            flex: 1;
+        }
+
+        .perf-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .perf-metrics {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 12px;
+        }
+
+        .perf-metrics span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .perf-badge {
+            background: linear-gradient(to right, #ffd700, #ffa500);
+            color: black;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Celebration Modal */
+        .celebration-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .celebration-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .celeb-content {
+            text-align: center;
+            padding: 40px;
+            max-width: 80%;
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .celebration-modal.active .celeb-content {
+            transform: scale(1);
+        }
+
+        .celeb-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .celeb-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffd700, #e94560);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .celeb-btn {
+            background: white;
+            color: black;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .celeb-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-container">
+
+        <header class="dashboard-header"
+            style="background: transparent; border: none; position: absolute; width: 100%; top: 0;">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </button>
+        </header>
+
+        <div class="creator-dashboard-header">
+            <div style="height: 40px;"></div> <!-- Spacer for absolute header -->
+            <div class="creator-title">
+                Creator Dashboard
+                <span class="creator-badge">PRO</span>
+            </div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">
+                Welcome back, FuriousMing!
+            </div>
+        </div>
+
+        <!-- Best Performers -->
+        <div class="dashboard-section-title">Best Performers This Week</div>
+        <div class="best-performers-card">
+            <div class="performer-col">
+                <div class="performer-label">TOP CHARACTER</div>
+                <img src="assets/character_eragon.png" class="performer-img" alt="Eragon">
+                <div class="performer-name">Eragon</div>
+                <div class="performer-stat"><strong>142</strong> chats</div>
+            </div>
+            <div class="performer-col">
+                <div class="performer-label" style="color: #e94560;">TOP STORY</div>
+                <img src="assets/bg_fantasy.jpg" class="performer-story-img" alt="Story">
+                <div class="performer-name">Dragon's Call</div>
+                <div class="performer-stat"><strong>89</strong> views</div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="dashboard-section-title">Overview</div>
+        <div class="stats-row">
+            <div class="stat-card-mini">
+                <div class="stat-mini-label">Profile Views</div>
+                <div class="stat-mini-value">2.4k</div>
+                <div class="stat-mini-trend trend-up">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <path d="M18 15l-6-6-6 6" />
+                    </svg>
+                    12%
+                </div>
+            </div>
+            <div class="stat-card-mini">
+                <div class="stat-mini-label">Followers</div>
+                <div class="stat-mini-value">856</div>
+                <div class="stat-mini-trend trend-up">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <path d="M18 15l-6-6-6 6" />
+                    </svg>
+                    5%
+                </div>
+            </div>
+            <div class="stat-card-mini">
+                <div class="stat-mini-label">Total Chats</div>
+                <div class="stat-mini-value">12.5k</div>
+                <div class="stat-mini-trend trend-up">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <path d="M18 15l-6-6-6 6" />
+                    </svg>
+                    8%
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Performance -->
+        <div class="dashboard-section-title">Your Characters</div>
+        <div class="performance-list">
+            <!-- Item 1 -->
+            <div class="perf-item top-rank">
+                <div class="perf-rank">1</div>
+                <img src="assets/character_eragon.png" class="perf-img img-circle">
+                <div class="perf-info">
+                    <div class="perf-name">
+                        Eragon
+                        <span class="perf-badge">TOP PERFORMER</span>
+                    </div>
+                    <div class="perf-metrics">
+                        <span>💬 3.2k</span>
+                        <span>❤️ 1.5k</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="perf-item">
+                <div class="perf-rank">2</div>
+                <img src="assets/character_levi.png" class="perf-img img-circle">
+                <div class="perf-info">
+                    <div class="perf-name">Levi Ackermann</div>
+                    <div class="perf-metrics">
+                        <span>💬 1.8k</span>
+                        <span>❤️ 980</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="perf-item">
+                <div class="perf-rank">3</div>
+                <img src="assets/character_liberty.png" class="perf-img img-circle">
+                <div class="perf-info">
+                    <div class="perf-name">Liberty</div>
+                    <div class="perf-metrics">
+                        <span>💬 450</span>
+                        <span>❤️ 120</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Performance -->
+        <div class="dashboard-section-title">Your Stories</div>
+        <div class="performance-list">
+            <!-- Item 1 -->
+            <div class="perf-item top-rank">
+                <div class="perf-rank">1</div>
+                <img src="assets/bg_fantasy.jpg" class="perf-img">
+                <div class="perf-info">
+                    <div class="perf-name">
+                        The Dragon's Call
+                        <span class="perf-badge"
+                            style="background: linear-gradient(to right, #e94560, #ff6b81); color: white;">TOP
+                            STORY</span>
+                    </div>
+                    <div class="perf-metrics">
+                        <span>👁️ 5.4k</span>
+                        <span>❤️ 2.1k</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="perf-item">
+                <div class="perf-rank">2</div>
+                <img src="assets/bg_cyberpunk.jpg" class="perf-img">
+                <div class="perf-info">
+                    <div class="perf-name">Neon Nights</div>
+                    <div class="perf-metrics">
+                        <span>👁️ 2.1k</span>
+                        <span>❤️ 850</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
